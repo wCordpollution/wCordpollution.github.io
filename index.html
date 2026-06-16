@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phan Công Khoa</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+body {
+    background: #0a0a0a;
+    color: #e8e8e8;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 48px 40px;
+    overflow-y: auto;
+}
+
+.page-wrapper {
+    width: 100%;
+    max-width: 1400px;
+}
+
+.container {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 48px;
+}
+
+/* ========================= */
+/* PROFILE CARD              */
+/* ========================= */
+
+.left { width: 320px; flex-shrink: 0; }
+
+.profile-card {
+    background: #111111;
+    border: 1px solid #222222;
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+}
+
+.avatar-box {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 28px;
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #2a2a2a;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.3s;
+}
+
+.avatar:hover img { transform: scale(1.05); }
+
+.online {
+    width: 16px;
+    height: 16px;
+    background: #3ddc84;
+    border-radius: 50%;
+    position: absolute;
+    right: 8px;
+    bottom: 10px;
+    border: 3px solid #0a0a0a;
+}
+
+h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.desc {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.info {
+    font-size: 13px;
+    color: #555;
+    line-height: 2.2;
+    margin-bottom: 28px;
+    border-top: 1px solid #1e1e1e;
+    border-bottom: 1px solid #1e1e1e;
+    padding: 16px 0;
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.socials a {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #181818;
+    border: 1px solid #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #888;
+    font-size: 18px;
+    transition: 0.2s;
+}
+
+.socials a:hover {
+    background: #1e1e1e;
+    color: #fff;
+    border-color: #333;
+}
+
+.discord-box { position: relative; }
+
+.discord-popup {
+    position: absolute;
+    bottom: 54px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    color: #ccc;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.2s;
+}
+
+.discord-box:hover .discord-popup {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-4px);
+}
+
+/* ========================= */
+/* MUSIC CARD                */
+/* ========================= */
+
+.right { flex: 1; }
+
+.music-card {
+    background: #111111;
+    border: 1px solid #222222;
+    border-radius: 20px;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 520px;
+}
+
+.music-cover {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 28px;
+    border: 1px solid #222;
+}
+
+.song-name {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+}
+
+.song-author {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 28px;
+}
+
+audio {
+    width: 100%;
+    max-width: 440px;
+}
+
+/* ========================= */
+/* AWARDS                    */
+/* ========================= */
+
+.awards-section { padding-bottom: 60px; }
+
+.awards-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #1e1e1e;
+}
+
+.awards-header h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.5px;
+}
+
+.trophy-icon { font-size: 22px; }
+
+.filter-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.filter-tab {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 1px solid #222;
+    background: #111;
+    color: #555;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.filter-tab:hover {
+    background: #1a1a1a;
+    color: #ccc;
+    border-color: #333;
+}
+
+.filter-tab.active {
+    background: #1e1e1e;
+    border-color: #383838;
+    color: #fff;
+}
+
+.awards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+.award-card {
+    background: #111;
+    border: 1px solid #1e1e1e;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: 0.2s;
+}
+
+.award-card:hover {
+    background: #161616;
+    border-color: #2a2a2a;
+}
+
+.award-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #1a1a1a;
+    border: 1px solid #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.award-content { flex: 1; }
+
+.award-level {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 6px;
+}
+
+.award-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #e0e0e0;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.award-desc {
+    font-size: 13px;
+    color: #4a4a4a;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.award-year {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #444;
+    background: #181818;
+    border: 1px solid #222;
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+
+.awards-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px;
+    color: #333;
+    font-size: 15px;
+}
+
+.awards-error {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px;
+    color: #444;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+    body { padding: 24px; }
+    .container { flex-direction: column; margin-bottom: 32px; }
+    .left { width: 100%; }
+    .music-card { min-height: auto; padding: 32px; }
+    .music-cover { width: 160px; height: 160px; }
+    .awards-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <div class="container">
+
+        <!-- LEFT -->
+        <div class="left">
+            <div class="profile-card">
+
+                <div class="avatar-box">
+                    <div class="avatar">
+                        <img src="ava.jpeg" alt="Phan Công Khoa">
+                    </div>
+                    <div class="online"></div>
+                </div>
+
+                <h1>Phan Công Khoa</h1>
+                <p class="desc">My website, just it, hope u like it</p>
+
+                <div class="info">
+                    📍 Đà Nẵng, VN<br>
+                    ✉️ wCordpollution@email.com
+                </div>
+
+                <div class="socials">
+
+                    <a href="https://www.tiktok.com/@2name2wild" target="_blank">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+
+                    <a href="https://www.youtube.com/@AnotherWonderingCommenter" target="_blank">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/profile.php?id=61589590386351" target="_blank">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+
+                    <div class="discord-box">
+                        <a href="https://discord.com" target="_blank">
+                            <i class="fa-brands fa-discord"></i>
+                        </a>
+                        <div class="discord-popup">wcord0_0</div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right">
+            <div class="music-card">
+
+                <img src="lowg.webp" class="music-cover" alt="Album cover">
+
+                <div class="song-name">In Love</div>
+                <div class="song-author">my fav</div>
+
+                <audio controls autoplay loop>
+                    <source src="inlove.mp3" type="audio/mpeg">
+                </audio>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- AWARDS -->
+
+    <div class="awards-section">
+
+        <div class="awards-header">
+            <span class="trophy-icon">🏆</span>
+            <h2>Các giải tôi đã đạt được</h2>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="math">📐 Toán</button>
+            <button class="filter-tab" data-filter="english">📖 Tiếng Anh</button>
+            <button class="filter-tab" data-filter="it">💻 Tin</button>
+        </div>
+
+        <div class="awards-grid" id="awardsGrid">
+            <div class="awards-error">Loading awards...</div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const subjectConfig = {
+    math:    { icon: '📐' },
+    english: { icon: '📖' },
+    it:      { icon: '💻' }
+};
+
+const levelMedals = {
+    'National':   '🥇',
+    'Provincial': '🥈',
+    'City':       '🥉',
+    'School':     '🏅'
+};
+
+let allAwards = [];
+let currentFilter = 'all';
+
+async function loadAwards() {
+    try {
+        const res = await fetch('awards.json');
+        if (!res.ok) throw new Error('Failed to load');
+        allAwards = await res.json();
+        renderAwards(currentFilter);
+    } catch (e) {
+        document.getElementById('awardsGrid').innerHTML =
+            `<div class="awards-error">
+                Could not load awards.json.<br>
+                Make sure it is in the same folder as index.html<br>
+                and you are viewing this through a web server (e.g. GitHub Pages).
+            </div>`;
+    }
+}
+
+function renderAwards(filter) {
+    const grid = document.getElementById('awardsGrid');
+    const filtered = filter === 'all' ? allAwards : allAwards.filter(a => a.subject === filter);
+
+    if (filtered.length === 0) {
+        grid.innerHTML = '<div class="awards-empty">No awards in this category.</div>';
+        return;
+    }
+
+    grid.innerHTML = filtered.map(award => {
+        const cfg   = subjectConfig[award.subject] || { icon: '🏆' };
+        const medal = levelMedals[award.level] || '🏅';
+        return `
+        <div class="award-card ${award.subject}">
+            <div class="award-badge">${cfg.icon}</div>
+            <div class="award-content">
+                <div class="award-level">${medal} ${award.level} Level</div>
+                <div class="award-title">${award.title}</div>
+                <div class="award-desc">${award.description}</div>
+                <div class="award-year">
+                    <i class="fa-regular fa-calendar"></i> ${award.year}
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentFilter = tab.dataset.filter;
+        renderAwards(currentFilter);
+    });
+});
+
+loadAwards();
+
+</script>
+</body>
+</html>

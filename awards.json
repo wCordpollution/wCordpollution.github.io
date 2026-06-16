@@ -1,0 +1,44 @@
+[
+  {
+    "subject": "math",
+    "title": "First Prize - City Mathematics Olympiad",
+    "year": "2024",
+    "level": "City",
+    "description": "Ranked 1st in the annual city-level math competition."
+  },
+  {
+    "subject": "math",
+    "title": "Second Prize - Provincial Math Contest",
+    "year": "2023",
+    "level": "Provincial",
+    "description": "Top finalist in the province-wide mathematics challenge."
+  },
+  {
+    "subject": "english",
+    "title": "First Prize - English Speaking Contest",
+    "year": "2024",
+    "level": "City",
+    "description": "Best speaker award at the city English olympiad."
+  },
+  {
+    "subject": "english",
+    "title": "Third Prize - National English Talent",
+    "year": "2023",
+    "level": "National",
+    "description": "Represented the city at national level English competition."
+  },
+  {
+    "subject": "it",
+    "title": "First Prize - Informatics Olympiad",
+    "year": "2024",
+    "level": "City",
+    "description": "Gold medal in competitive programming at city level."
+  },
+  {
+    "subject": "it",
+    "title": "Second Prize - Provincial Informatics",
+    "year": "2023",
+    "level": "Provincial",
+    "description": "Placed 2nd in the province-wide coding competition."
+  }
+]
